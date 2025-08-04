@@ -1,0 +1,2 @@
+Uh yea so this is basically a second order functional language built on Ocaml (similar semantic and transpiles to ml).
+first order means functions are variables, second order means types and functions over types are variables.
