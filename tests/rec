@@ -1,0 +1,3 @@
+
+let map: (int -> int) -> (int -> int) -> (int -> int) :=
+    f => g => (x => ((map f) g) x)

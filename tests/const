@@ -1,0 +1,4 @@
+const nil
+
+let list: cat -> int -> cat :=
+	T => (0 => {nil} | n => T * ((list T) (n - 1)))

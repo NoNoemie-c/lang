@@ -1,0 +1,69 @@
+
+
+// Func T U = {U, T -> U}
+
+// priorite : <keyword debut de ligne> / := | application| operateurs | , | => 
+// keywords : const let func canon
+
+
+let List: Cat -> Cat :=
+  T => [] | T*List T
+// let SortedList :⊂ List
+
+let Option: Cat -> Cat :=
+  T => [] | T
+
+let Tree: Cat -> Cat :=
+  T => [] | T*List Tree T
+
+/* 
+let Array :=
+  T => n => [|1, n|] -> T
+
+canon 'a -> List 'a :=
+  ∙,⊥ 
+  f => 
+    id []
+    x,l => f x, f l
+
+canon 'a -> ('a | 'b) :=
+  x => x
+  f => 
+    f ∙ 
+    id 'b
+
+canon ('a -> 'b * 'a -> 'c) -> ('a -> ('b * 'c)) :=
+  f,g => x => f x,g x
+canon (('a) -> ('b * 'c)) -> ('a -> 'b * 'a -> 'c) :=
+  h => h;fst,h;snd
+
+canon ('a -> 'b * 'c -> 'd) -> (('a * 'c) -> ('b * 'd)) :=
+  f,g => (x,y) => (f x,g y)
+
+canon IncreasingList 'a -> List 'a := id List 'a  */
+
+let fold := 
+  s =>
+    ⊥ => s
+    x,l => x (fold s l)
+
+let merge: (IncreasingList 'a * IncreasingList 'a) -> IncreasingList 'a :=
+| ⊥,b => b
+| a,⊥ => a
+| (xa,la),(xb,lb) => 
+  | (xa > xb ? xb,(xa,∙) : xa,(xb,∙)) 
+  | (merge la lb)
+
+let half: List 'a -> List 'a * List 'a :=
+| ⊥ => ⊥,⊥ 
+| x,⊥ => (x,⊥),⊥ 
+| x,(y,l) => ((x,̇∙),(y,∙)) (half l) 
+
+let sort: List 'a -> IncreasingList 'a :=
+| id [] 
+| id 'a * []
+| half;sort;merge
+
+
+let fst := x,_ => x
+let snd := _,l => l

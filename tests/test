@@ -1,0 +1,11 @@
+
+const nil
+
+let list: cat -> cat :=
+    T => {nil} + T * (list T)
+
+let map: (a -> b) -> (list a) -> (list b) :=
+    f => (nil => nil | x, l => (f x), ((map f) l))
+
+let g : (list int) -> (list int) :=
+    l => (map (x => 0)) l

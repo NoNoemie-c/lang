@@ -1,0 +1,4 @@
+
+
+proj sort<T: cat>: (list T) -> (sort (list T)) :=
+	l => l
